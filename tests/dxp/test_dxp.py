@@ -57,6 +57,26 @@ def test_handshake_sends_hello_and_uses_seq(dxp_module, fake_socket):
     assert header["seq"] == 6
 
 
+def test_get_relays_wraps_max_greeting_sequence(dxp_module, fake_socket):
+    fake_socket.queue_greeting(65535)
+    fake_socket.queue_response(b"\x01")
+
+    client = _make_client(dxp_module)
+    assert client.get_relays() == [True]
+
+    frame = bytes(fake_socket.sent[len(dxp_module.HELLO):])
+    assert _decode_header(frame)["seq"] == 0
+
+
+def test_next_seq_wraps_after_max_sequence(dxp_module, fake_socket):
+    fake_socket.queue_greeting(65534)
+
+    with dxp_module._Connection("10.0.0.5", 9100) as conn:
+        assert conn.next_seq() == 65535
+        assert conn.next_seq() == 0
+        assert conn.next_seq() == 1
+
+
 def test_set_relay_on_encoding(dxp_module, fake_socket):
     """set_relay(on=True) encodes an IO/CHANGE_RELAY frame with state 1."""
     fake_socket.queue_greeting(0)

@@ -128,8 +128,8 @@ class _Connection:
             )
             self._socket.settimeout(SOCKET_TIMEOUT)
             self._socket.sendall(HELLO)
-            greeting = self._recv_exact(2)
-            self._seq = struct.unpack("<H", greeting)[0] + 1
+            (greeting,) = struct.unpack("<H", self._recv_exact(2))
+            self._seq = (greeting + 1) & 0xFFFF
         except OSError as err:
             self.__exit__(None, None, None)
             raise DxpError(f"Failed to connect to {self._host}: {err}") from err
@@ -144,7 +144,7 @@ class _Connection:
 
     def next_seq(self) -> int:
         seq = self._seq
-        self._seq += 1
+        self._seq = (self._seq + 1) & 0xFFFF
         return seq
 
     def send(self, data: bytes) -> None:
