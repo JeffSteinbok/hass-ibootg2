@@ -64,6 +64,18 @@ The DxP protocol is a small binary protocol: connect over TCP, send the
 command packets. This integration implements just the relay read/change
 commands. The client lives in `custom_components/dataprobe_dxp/dxp.py`.
 
+## Releasing
+
+After [configuring repository rules and Actions](docs/repository-settings.md),
+run **Release Automation** on `main` and select patch, minor, or major. Review
+the resulting `release/<version>` PR and approve workflows if prompted.
+The `gate` check validates the manifest and skips Ruff and pytest only for an
+exact bump in the manifest and `.bumpversion.cfg`. Keep code changes separate.
+
+Merge the PR after checks pass. **CI Validation** verifies the merged PR and
+commit on `main`, tags that commit as `v<version>`, and publishes
+`dataprobe_dxp.zip` with the integration files at the archive root.
+
 ## Disclaimer
 
 Not affiliated with or endorsed by Dataprobe. "iBoot" is a trademark of its
