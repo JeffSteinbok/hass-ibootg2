@@ -1,9 +1,10 @@
 # Dataprobe DxP (iBoot) — Home Assistant Integration
 
+[![Install on Home Assistant](https://img.shields.io/badge/Home%20Assistant-Install-03A9F4?style=flat&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=JeffSteinbok&repository=hass-ibootg2&category=integration)
+[![Latest stable release](https://img.shields.io/github/v/release/JeffSteinbok/hass-ibootg2?style=flat&logo=github&label=Release)](https://github.com/JeffSteinbok/hass-ibootg2/releases/latest)
+
 [![CI Validation](https://github.com/JeffSteinbok/hass-ibootg2/actions/workflows/ci.yaml/badge.svg)](https://github.com/JeffSteinbok/hass-ibootg2/actions/workflows/ci.yaml)
 [![Release Automation](https://github.com/JeffSteinbok/hass-ibootg2/actions/workflows/release.yaml/badge.svg)](https://github.com/JeffSteinbok/hass-ibootg2/actions/workflows/release.yaml)
-
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 
 A simple Home Assistant custom integration to control Dataprobe **iBoot**,
 **iBoot-G2** and **iBoot Bar** devices as switches, using the local **DxP**
@@ -20,6 +21,11 @@ Each outlet/relay on the device is exposed as a Home Assistant `switch` entity.
 - Zero external Python dependencies (client is vendored in `dxp.py`)
 
 ## Installation
+
+### Marketplace (Home Assistant 2026.11 and later)
+
+Use the **Home Assistant Install** badge above. Connect GitHub if prompted,
+confirm adding `JeffSteinbok/hass-ibootg2` as an integration and select **Install**.
 
 ### HACS (custom repository)
 
